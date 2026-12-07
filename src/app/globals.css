@@ -24,8 +24,8 @@ body {
   position: fixed;
   left: 0;
   right: 0;
-  top: 18vh;
-  height: 360px;
+  bottom: 2vh;
+  height: 300px;
   z-index: -1;
   pointer-events: none;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);

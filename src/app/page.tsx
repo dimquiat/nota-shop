@@ -16,25 +16,21 @@ export default async function HomePage() {
     <div className="container">
       <Header current="home" />
 
-      <section className="hero">
+      <section id="finder" className="hero">
         <div className="hero-text">
           <p className="mono eyebrow">Нишевая и селективная парфюмерия</p>
-          <h1>
-            Сначала — на коже.
-            <br />
-            Потом — флакон.
-          </h1>
-          <p className="hero-lead">
-            Распив оригинальных ароматов от 2 мл. Носите неделю, решайте без спешки — и забирайте полный флакон, когда уверены.
-          </p>
-          <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-            <Link href="#finder" className="btn btn-primary">Подобрать аромат</Link>
-            <Link href="/catalog" className="btn btn-outline">Смотреть каталог</Link>
+          <h1>Оригинальные ароматы флаконом и на распив</h1>
+          <p className="hero-lead">Атомайзеры 2, 5 и 10 мл из оригинальных флаконов.</p>
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            <p className="mono eyebrow">Подобрать по нотам</p>
+            <nav className="chips" aria-label="Семейства нот">
+              {families.map((f) => (
+                <Link key={f.id} href={`/catalog?family=${f.slug}`} className="chip">{f.label}</Link>
+              ))}
+            </nav>
           </div>
-          <div className="mono muted" style={{ display: "flex", gap: 24, flexWrap: "wrap", fontSize: 11, paddingTop: 12 }}>
-            <span>Распив 2 / 5 / 10 мл</span>
-            <span>Из оригинальных флаконов</span>
-            <span>Стеклянный атомайзер</span>
+          <div>
+            <Link href="/catalog" className="btn btn-primary">Весь каталог</Link>
           </div>
         </div>
 
@@ -62,22 +58,14 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section id="finder" className="section">
+      <section className="section">
         <div style={{ display: "flex", flexWrap: "wrap", gap: 24, justifyContent: "space-between", alignItems: "flex-end" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 12, maxWidth: 620 }}>
-            <p className="mono eyebrow">01 / Подбор по нотам</p>
-            <h2 className="h2">Что вам нравится в аромате?</h2>
-            <p className="muted" style={{ margin: 0, fontSize: 16, lineHeight: 1.5 }}>
-              Выберите семейство нот — покажем подходящие ароматы.
-            </p>
+            <p className="mono eyebrow">01 / Каталог</p>
+            <h2 className="h2">Ароматы</h2>
           </div>
           <Link href="/catalog" className="mono" style={{ fontSize: 12 }}>Весь каталог →</Link>
         </div>
-        <nav className="chips" aria-label="Семейства нот">
-          {families.map((f) => (
-            <Link key={f.id} href={`/catalog?family=${f.slug}`} className="chip">{f.label}</Link>
-          ))}
-        </nav>
         <div className="grid">
           {products.map((p) => <ProductCard key={p.slug} p={p} />)}
         </div>

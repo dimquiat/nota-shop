@@ -73,7 +73,7 @@ button { font-family: inherit; }
 /* Hero */
 .hero { display: flex; flex-wrap: wrap; gap: 48px; padding: 72px 0 64px; }
 .hero-text { flex: 1 1 520px; display: flex; flex-direction: column; gap: 28px; justify-content: center; }
-.hero h1 { margin: 0; font-size: clamp(44px, 6vw, 84px); font-weight: 300; line-height: 1.02; letter-spacing: -0.035em; }
+.hero h1 { margin: 0; font-size: clamp(34px, 4.2vw, 56px); font-weight: 300; line-height: 1.08; letter-spacing: -0.03em; max-width: 560px; }
 .hero-lead { margin: 0; font-size: 18px; line-height: 1.55; color: var(--muted); max-width: 480px; }
 .hero-visual {
   flex: 1 1 420px; min-height: 540px; background: var(--panel); border-radius: 4px; position: relative;

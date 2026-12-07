@@ -1,0 +1,156 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Семейства нот — по ним работает фильтр «Подбор по нотам»
+enum Family {
+  WOOD
+  AMBER
+  FRESH
+  MUSK
+  LEATHER
+  FLORAL
+  CITRUS
+  SPICY
+}
+
+enum Concentration {
+  EDT
+  EDP
+  EXTRAIT
+  PARFUM
+  COLOGNE
+}
+
+/// DECANT — распив в атомайзер, FULL — целый флакон
+enum VariantKind {
+  DECANT
+  FULL
+}
+
+/// DECANT_SOURCE — флакон, из которого разливаем; FOR_SALE — продаём целиком
+enum BottlePurpose {
+  DECANT_SOURCE
+  FOR_SALE
+}
+
+enum BottleStatus {
+  SEALED
+  OPEN
+  EMPTY
+  SOLD
+}
+
+enum OrderStatus {
+  NEW
+  AWAITING_PAYMENT
+  PAID
+  PACKED
+  SHIPPED
+  DONE
+  CANCELLED
+}
+
+model Brand {
+  id         String      @id @default(cuid())
+  slug       String      @unique
+  name       String      @unique
+  country    String?
+  fragrances Fragrance[]
+}
+
+model Fragrance {
+  id            String         @id @default(cuid())
+  slug          String         @unique
+  name          String
+  brandId       String
+  brand         Brand          @relation(fields: [brandId], references: [id])
+  concentration Concentration
+  families      Family[]
+  topNotes      String[]
+  heartNotes    String[]
+  baseNotes     String[]
+  description   String?
+  /// Фон карточки в каталоге (hex)
+  tint          String         @default("#E8E4DA")
+  sortOrder     Int            @default(0)
+  isPublished   Boolean        @default(true)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  variants      Variant[]
+  bottles       SourceBottle[]
+
+  @@index([families], type: Gin)
+}
+
+model Variant {
+  id           String      @id @default(cuid())
+  fragranceId  String
+  fragrance    Fragrance   @relation(fields: [fragranceId], references: [id], onDelete: Cascade)
+  kind         VariantKind
+  volumeMl     Int
+  /// Цена в копейках
+  priceKopecks Int
+  sku          String      @unique
+  isActive     Boolean     @default(true)
+  orderItems   OrderItem[]
+
+  @@unique([fragranceId, kind, volumeMl])
+}
+
+/// Физический флакон с кодом маркировки «Честный знак».
+/// Распив списывается с него частичным выбытием: в чеке указываем его Data Matrix и проданный объём.
+model SourceBottle {
+  id          String        @id @default(cuid())
+  fragranceId String
+  fragrance   Fragrance     @relation(fields: [fragranceId], references: [id])
+  dataMatrix  String        @unique
+  volumeMl    Int
+  remainingMl Int
+  purpose     BottlePurpose
+  status      BottleStatus  @default(SEALED)
+  receivedAt  DateTime      @default(now())
+  openedAt    DateTime?
+  orderItems  OrderItem[]
+
+  @@index([fragranceId, purpose, status])
+}
+
+model Order {
+  id            String      @id @default(cuid())
+  number        Int         @unique @default(autoincrement())
+  status        OrderStatus @default(NEW)
+  customerName  String
+  phone         String
+  email         String
+  address       String
+  comment       String?
+  totalKopecks  Int
+  paymentId     String?     @unique
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  items         OrderItem[]
+
+  @@index([status, createdAt])
+}
+
+/// Одна строка = одна единица товара: у каждой своя строка чека и свой код маркировки.
+model OrderItem {
+  id             String        @id @default(cuid())
+  orderId        String
+  order          Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  variantId      String
+  variant        Variant       @relation(fields: [variantId], references: [id])
+  volumeMl       Int
+  priceKopecks   Int
+  /// Назначается при сборке заказа: из какого флакона отлили / какой флакон продали
+  sourceBottleId String?
+  sourceBottle   SourceBottle? @relation(fields: [sourceBottleId], references: [id])
+
+  @@index([orderId])
+}

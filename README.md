@@ -1,4 +1,4 @@
-# NOTA — магазин нишевой парфюмерии и распива
+# НОТА — магазин нишевой парфюмерии и распива
 
 Next.js 16 (App Router) · PostgreSQL 17 · Prisma 7 (driver adapter `pg`).
 

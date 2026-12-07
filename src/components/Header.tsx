@@ -3,7 +3,7 @@ import Link from "next/link";
 export function Header({ current }: { current?: "catalog" | "home" }) {
   return (
     <header className="header">
-      <Link href="/" className="logo">NOTA</Link>
+      <Link href="/" className="logo">НОТА</Link>
       <nav aria-label="Основное меню" className="nav">
         <Link href="/catalog" aria-current={current === "catalog" ? "page" : undefined}>Каталог</Link>
         <Link href="/#how">Распив</Link>
@@ -31,13 +31,13 @@ export function Header({ current }: { current?: "catalog" | "home" }) {
 export function Footer() {
   return (
     <footer className="footer">
-      <span className="logo" style={{ color: "var(--ink)" }}>NOTA</span>
+      <span className="logo" style={{ color: "var(--ink)" }}>НОТА</span>
       <nav aria-label="Информация" style={{ display: "flex", gap: 24, flexWrap: "wrap" }}>
         <a href="#">Доставка и оплата</a>
         <a href="#">Об оригинальности</a>
         <a href="#">Контакты</a>
       </nav>
-      <span className="mono" style={{ fontSize: 11 }}>© {new Date().getFullYear()} NOTA</span>
+      <span className="mono" style={{ fontSize: 11 }}>© {new Date().getFullYear()} НОТА</span>
     </footer>
   );
 }

@@ -14,8 +14,8 @@ function NoteMark() {
 function Logo() {
   return (
     <>
-      <NoteMark />
       <span>НОТА</span>
+      <NoteMark />
     </>
   );
 }

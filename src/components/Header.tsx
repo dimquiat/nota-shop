@@ -1,9 +1,29 @@
 import Link from "next/link";
 
+/** Восьмая нота — знак бренда */
+function NoteMark() {
+  return (
+    <svg className="logo-mark" aria-hidden="true" width="14" height="21" viewBox="0 0 16 24" fill="none">
+      <ellipse cx="5.6" cy="19" rx="4.3" ry="3.1" transform="rotate(-22 5.6 19)" fill="currentColor" />
+      <path d="M9.4 18.2V2.5" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M9.4 2.5c0 3.2 5.2 4.4 5.2 9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function Logo() {
+  return (
+    <>
+      <NoteMark />
+      <span>НОТА</span>
+    </>
+  );
+}
+
 export function Header({ current }: { current?: "catalog" | "home" }) {
   return (
     <header className="header">
-      <Link href="/" className="logo">НОТА</Link>
+      <Link href="/" className="logo" aria-label="НОТА — на главную"><Logo /></Link>
       <nav aria-label="Основное меню" className="nav">
         <Link href="/catalog" aria-current={current === "catalog" ? "page" : undefined}>Каталог</Link>
         <Link href="/#how">Распив</Link>
@@ -31,7 +51,7 @@ export function Header({ current }: { current?: "catalog" | "home" }) {
 export function Footer() {
   return (
     <footer className="footer">
-      <span className="logo" style={{ color: "var(--ink)" }}>НОТА</span>
+      <span className="logo" style={{ color: "var(--ink)" }}><Logo /></span>
       <nav aria-label="Информация" style={{ display: "flex", gap: 24, flexWrap: "wrap" }}>
         <a href="#">Доставка и оплата</a>
         <a href="#">Об оригинальности</a>
